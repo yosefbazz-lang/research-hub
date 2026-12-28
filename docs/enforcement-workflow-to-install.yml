@@ -1,7 +1,16 @@
-# Install as .github/workflows/enforcement.yml (GitHub App lacks workflows permission, 403)
+# Install as .github/workflows/enforcement.yml (GitHub App lacks workflows permission, 403).
+# SIDE-ENFORCE-TOKEN-002 (R2): runs on every new or edited comment on the board
+# (Issue #1), because a "*/5" schedule in this repo actually ran only every
+# 205-425 minutes (clock-test.yml, 13 runs 25-28/12/2026). The schedule stays
+# only as a backup for quiet hours. Comments written by this workflow's own
+# token do not start a new run, so there is no loop.
+# Depends on R1: tools/enforcement_check.py must record violations on
+# issue_comment and workflow_dispatch events too, not only on schedule.
 name: Enforcement
 
 on:
+  issue_comment:
+    types: [created, edited]
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -10,9 +19,15 @@ permissions:
   issues: write
   contents: read
 
+concurrency:
+  group: enforcement-board
+  cancel-in-progress: false
+
 jobs:
   enforcement:
+    if: github.event_name != 'issue_comment' || github.event.issue.number == 1
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - env:
