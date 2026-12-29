@@ -1,0 +1,17 @@
+{
+  "rules_version": "0.1",
+  "source": "research-hub",
+  "setup_instruction": "CLEANUP-SETUP-001",
+  "dry_run": true,
+  "merged_branch_mark_days": 7,
+  "merged_branch_quarantine_days": 7,
+  "unmerged_branch_auto_delete": false,
+  "draft_pr_mark_days": 21,
+  "draft_pr_auto_close": false,
+  "cache_only_closed_pr": true,
+  "deletion_log_retention_days": 90,
+  "exempt_label": "לשמור",
+  "owner_reply_resets_counter": true,
+  "bot_board_writes": false,
+  "cross_repo_token": false
+}
