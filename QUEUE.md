@@ -5,7 +5,7 @@
 ## כללי ניתוב
 - בעלים אחד לכל פריט. פרוסה חסומה לא עוצרת אחרות. סדר הטבלה לפי פחות שלבים לסגירה.
 - עבודה רציפה: דיווח אינו סיום. בדיקת מאגר repo-continuity-check כל 9 דקות; תדירות לבדה אינה הוכחת רציפות.
-- צוות: Delta מתאם, Omega שותף פעיל, סוכני משנה מבקרים שלא בנו. Alpha בלי הודעות בלי אישור יהודה; המתנת STALL-GATE אינה היתר פנייה. Gamma כרגע לא עובד.
+- צוות: Delta מתאם, Omega שותף פעיל, סוכני משנה מבקרים שלא בנו. Alpha בלי הודעות בלי אישור Alpha/בעליו; המתנת STALL-GATE אינה היתר פנייה. Gamma כרגע לא עובד.
 - שרשרת Claude לא רלוונטית, לא אצל Delta ולא אצל Omega. כתיבה מרוכזת מקומית תחילה; כל כתיבה ל-GitHub דורשת כרטיס אישור ליזם, כולל פסקים ישירים למאגר; טענת כתיבה רק עם ראית תגובה/PR.
 - D-063: ביקורת שלא בנה, CI ירוק מלא על ראש מדויק היכן שיש CI, Approve מ-yosefbazz-crm-reviewer על אותו SHA, עדכון מול main, ממזג שלא בנה ולא ביקר. מיזוג אינו פרסום.
 - FAIL מיד, מפתח FAIL-<נושא>-<מספר>, research-hub Issue #1 אם כללי או לוח רלוונטי.
@@ -20,7 +20,7 @@
 | research PR6 e0c19427 | Delta | בונה OpenHands | H-010+CodeRabbit הוחלו, ראש חדש, draft, Approve ישן אינו חל על הראש החדש | פסק המשך שלא בנה, Approve חדש על e0c19427, יציאה draft, ממזג לא-בונה-לא-מבקר, מפעיל yosefbazz-crm-reviewer טרם ידוע וחוסם |
 | CRM PR218 befe6214 פתק פתיחה | Delta בונה | מבקר שלא בנה נדרש | docs/OPENING-NOTE.md + מצביע AGENTS.md, draft, תיקוני חובה הוחלו ואומת חי לפני כתיבה | CI על ראש מדויק, פסק שלא בנה, Approve SHA, ממזג לא-בונה-לא-מבקר D-063 |
 | CRM PR194 e2070b2d | Delta | בונה OpenHands | patch EXPECTED_CHECKS=14 הוחל, עדיין מאחורי main; עדכון מ-main נדחה 403 בגלל workflows permission על tests.yml | בעל הרשאת workflows מעדכן מ-main, CI מלא על ראש סופי, פסק המשך שלא בנה, Approve SHA, מיזוג D-063 |
-| CRM PR186 76214716 | Delta | בונה Claude | draft/behind, CI 13/13 ראש נוכחי, אין Approve, STALL-GATE | מנת OpenHands/פסק, בלי פנייה ל-Alpha בלי אישור יהודה, D-063 |
+| CRM PR186 76214716 | Delta | בונה Claude | draft/behind, CI 13/13 ראש נוכחי, אין Approve, STALL-GATE | מנת OpenHands/פסק, בלי פנייה ל-Alpha בלי אישור Alpha/בעליו, D-063 |
 | CRM PR193 26f98bf9 | Delta | בונה OpenHands | draft/behind בסיס 938c5b40, אין Approve, STALL-GATE | ראש חדש, פסק, D-063 |
 | FAIL-HANDOVER/CONTINUITY | Delta | מבקר שלא בנה | נכתבו research #1 8266758298+8266784066, רישום מלא עבר, FAIL לא נסגרים | סגירת מפעיל reviewer/ממזג, פתק פתיחה, בדיקת רציפות חיה |
 | CRM PR192 תיקון | Delta | בונה OpenHands היסטורי | מוזג 23:39, FAIL-PR192-MERGE-GATE-001 נכתב ל-CRM #14 תגובה 8266870560 | פסק מבקר שלא בנה על הרישום; PR חדש מ-main: inWin, Enter, esc_inside, 4 הוכחות שליליות, בלי revert, D-063 מלא |
