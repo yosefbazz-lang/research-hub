@@ -1,0 +1,20 @@
+# Install as .github/workflows/enforcement.yml (GitHub App lacks workflows permission, 403)
+name: Enforcement
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  enforcement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/enforcement_check.py
