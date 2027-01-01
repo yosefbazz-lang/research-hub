@@ -80,31 +80,40 @@ def verify_head(root, expected_sha):
 
 
 def check_syntax(root, files):
+    """Compile in process: no subprocess, and no __pycache__ to dirty the tree."""
     python_files = [f for f in files if f.endswith(".py")]
     failures = []
     for name in python_files:
-        result = subprocess.run(
-            [sys.executable, "-m", "py_compile", os.path.join(root, name)],
-            capture_output=True, text=True)
-        if result.returncode != 0:
-            detail = (result.stderr.strip().splitlines() or ["compile failed"])
-            failures.append({"file": name, "error": detail[-1]})
+        try:
+            with open(os.path.join(root, name), "rb") as handle:
+                compile(handle.read(), name, "exec")
+        except SyntaxError as error:
+            failures.append({"file": name,
+                             "error": f"line {error.lineno}: {error.msg}"})
+        except (OSError, ValueError) as error:
+            failures.append({"file": name, "error": str(error)})
     return {"name": "syntax", "ok": not failures,
             "compiled": len(python_files), "failures": failures}
 
 
 def check_tests(root):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     result = subprocess.run(
         [sys.executable, "-m", "unittest", "discover",
-         "-s", "tools", "-p", "test_*.py", "-t", "."],
-        cwd=root, capture_output=True, text=True)
+         "-s", "tools", "-p", "test_*.py"],
+        cwd=root, capture_output=True, text=True, env=env)
     match = re.search(r"Ran (\d+) tests?", result.stderr)
     ran = int(match.group(1)) if match else 0
     ok = result.returncode == 0 and ran > 0
     tail = [line for line in result.stderr.strip().splitlines() if line]
+    if ok:
+        reason = ""
+    elif ran == 0:
+        reason = "no tests discovered (0 is not green)"
+    else:
+        reason = tail[-1] if tail else "unittest failed"
     return {"name": "tests", "ok": ok, "ran": ran,
-            "reason": "" if ran else "no tests discovered (0 is not green)",
-            "output": tail[-12:]}
+            "reason": reason, "output": tail[-12:]}
 
 
 def check_secrets(root, files):
