@@ -109,6 +109,7 @@ echo "$repo PR$n head=$sha checks=$(gh api "repos/yosefbazz-lang/$repo/commits/$
 
 בודק סטטי בתחביר Python (ספרייה תקנית בלבד). הוא בודק דיווח (שורת פתיחה, מצביע, ספירת נטו) ושורת אינדקס (מצב, בעלים, קישור, ראית סגירה).
 
+הבודק חי כעת ב־`tools/repo_order_check.py` ומבחניו ב־`tools/test_repo_order_check.py`; הקטע להלן נשאר תיעוד היסטורי, ושיחת כתיבה מריצה `python3 tools/repo_order_check.py <טיוטה>` לפני כל כתיבה ללוח. מצביע הוא שורה אחת בדיוק, ושורת מאת ACK היא מחבר בלבד בלי מקף.
 ```python
 import re
 OPENING  = re.compile(r"^מאת:\s*\S.*?\|\s*\S.*?\|\s*\S")
