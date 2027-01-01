@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""12 named tests for enforcement_check.check(items, now), pure."""
+"""13 named tests for enforcement_check.check(items, now), pure."""
 import datetime, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -106,6 +106,15 @@ class TestEnforcementCheck(unittest.TestCase):
         r = check(base + [recorded], NOW)
         self.assertEqual([v for v in r["violations"]
                           if v.startswith("NO-STOP-LATE")], [])
+
+    def test_omega_team_signature_recognized(self):
+        c = item("## בעלות: TASK-001", 30, author="Omega")
+        c["body"] = c["body"].replace("מאת: Omega", "מאת: צוות Omega")
+        r = check([c], NOW)
+        self.assertEqual(r["scanned"], 1)
+        self.assertTrue(any("NO-EVIDENCE TASK-001" in v
+                            and "owner=Omega" in v
+                            for v in r["violations"]))
 
     def test_exact_blocker_clears(self):
         r = check([item("## בעלות: TASK-001", 60),
