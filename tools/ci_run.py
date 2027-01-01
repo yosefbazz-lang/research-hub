@@ -247,7 +247,7 @@ def main(argv=None):
         print(f"error: {error}", file=sys.stderr)
         return 2
     print(f"reported {posted.get('state')} {posted.get('context')} "
-          f"on {posted.get('sha')} (id {posted.get('id')})")
+          f"on {args.sha} (id {posted.get('id')})")
     return 0 if summary["ok"] else 1
 
 

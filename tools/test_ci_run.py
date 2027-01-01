@@ -174,5 +174,52 @@ class TestStatusPayload(unittest.TestCase):
         self.assertEqual(posted["id"], 1)
 
 
+class TestCommandLine(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        suite = textwrap.dedent("""
+            import unittest
+
+            class T(unittest.TestCase):
+                def test_ok(self):
+                    self.assertEqual(1, 1)
+
+            if __name__ == "__main__":
+                unittest.main()
+            """)
+        self.sha = make_repo(self.tmp.name, {"tools/test_ok.py": suite})
+
+    def run_main(self, *extra):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = ci_run.main(["--root", self.tmp.name, *extra])
+        return code, out.getvalue()
+
+    def test_dry_run_success_exits_zero(self):
+        code, out = self.run_main("--sha", self.sha, "--dry-run")
+        self.assertEqual(code, 0)
+        self.assertIn('"state": "success"', out)
+
+    def test_dry_run_failure_exits_one(self):
+        with open(os.path.join(self.tmp.name, "tools", "test_ok.py"), "w") as h:
+            h.write("import unittest\n\nclass T(unittest.TestCase):\n"
+                    "    def test_bad(self):\n        self.assertEqual(1, 2)\n")
+        subprocess.run(["git", "-C", self.tmp.name, "add", "-A"], check=True)
+        subprocess.run(["git", "-C", self.tmp.name, "-c", "user.name=t",
+                        "-c", "user.email=t@t", "commit", "-qm", "red"],
+                       check=True)
+        sha = ci_run.git(self.tmp.name, "rev-parse", "HEAD")
+        code, out = self.run_main("--sha", sha, "--dry-run")
+        self.assertEqual(code, 1)
+        self.assertIn('"state": "failure"', out)
+
+    def test_report_on_wrong_sha_exits_two(self):
+        code, _ = self.run_main("--sha", "0" * 40, "--report")
+        self.assertEqual(code, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
