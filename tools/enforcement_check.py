@@ -39,12 +39,12 @@ BOARD = "yosefbazz-lang/research-hub/issues/1"
 ID = r"[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+"
 HEAD_RE = re.compile(
     r"^## (בעלות הבאה|בעלות|ראיה|פסק|חסם)[: ] (" + ID + r")$", re.M)
-AUTHOR_RE = re.compile(r"מאת:\s*([A-Za-z]+)")
+AUTHOR_RE = re.compile(r"מאת:\s*(?:צוות\s+)?([A-Za-z]+)")
 REVIEWER_RE = re.compile(r"מבקר:\s*([A-Za-z]+)")
 ALLOWED_LOGINS = {"yosefbazz-lang", "yosefbazz-crm-reviewer",
                   "github-actions[bot]"}
 KNOWN_SIGNATURES = {"Delta", "Gamma", "Alpha", "Beta", "Claude",
-                    "OpenHands", "Enforcement"}
+                    "OpenHands", "Enforcement", "Omega"}
 
 
 def _t(c):
